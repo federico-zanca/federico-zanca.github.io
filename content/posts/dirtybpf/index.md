@@ -175,7 +175,7 @@ Once the field has been modified, the normal seccomp or socket filter invocation
 The previous approach moves the function pointer to execute instructions hidden in the original JIT image itself. What if we enabled kCFI and FineIBT?
 Well, to bypass FineIBT we need to land on an `endbr64` instruction, which is 4 bytes long. 
 With no constand blinding it can fit in a 32bit immediate, but jumping to it means that the instruction executed after it is not a misaligned one, so we end up executing the original instructions. I found no way to use less than the whole immediate to forge the instruction (for instance leveraging an adjacent instruction that shares some bytes with `endbr64`), so the only interesting thing that can be done is to land in the middle of a legitimate filter and pivot the stack executing some `leave; ret;` at the end of the filter (assuming we control RBP).
-As demonstrated by prosti in [this writeup](https://kqx.io/writeups/krwx/), we could forge some kCFI hashes to bypass kCFI `norand`, but of course with hash randomization enabled it becomes guessy and requires a prior leak.
+As demonstrated by {{< person >}}prosti{{< /person >}} in [this writeup](https://kqx.io/writeups/krwx/), we could forge some kCFI hashes to bypass kCFI `norand`, but of course with hash randomization enabled it becomes guessy and requires a prior leak.
 
 There is another more elegant possibility on kernels that have both the JIT compiler and the interpreter (`CONFIG_BPF_JIT_ALWAYS_ON=n`): install a normal JIT-compiled filter, but corrupt it to make its `bpf_func` point to the interpreter.
 

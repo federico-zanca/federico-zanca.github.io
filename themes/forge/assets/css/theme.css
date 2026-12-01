@@ -430,6 +430,7 @@ h3 { margin-top: 25px; font-size: 1.05rem; }
 .prose h4::before { content: '#### '; }
 .prose p { margin: 0 0 1.35em; }
 .prose strong, .prose b { color: var(--link); }
+.person-name { color: #e8c477; font-weight: 650; text-decoration: underline dotted color-mix(in srgb, #e8c477 55%, transparent); text-decoration-thickness: 1px; text-underline-offset: .2em; white-space: nowrap; }
 .prose ul, .prose ol { padding-left: 25px; }
 .prose blockquote { border-left: 2px solid var(--line); padding-left: 16px; margin-left: 0; color: var(--muted); }
 .prose table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse; margin: 20px 0; }
