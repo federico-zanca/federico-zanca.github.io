@@ -1,5 +1,5 @@
 {{- /* Publications and talks. Renders nothing until `publications` / `talks` are uncommented in data/about.yaml. */ -}}
-{{ $d := site.Data.about }}
+{{ $d := hugo.Data.about }}
 {{ if or $d.publications $d.talks }}
 <style>
   .ab-extra { margin-top: 8px; }
