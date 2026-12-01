@@ -21,7 +21,7 @@ education:
 links:
   - {label: GitHub, handle: federico-zanca, icon: github-logo, url: 'https://github.com/federico-zanca'}
   - {label: X, handle: '@whoisamuro', icon: x-logo, url: 'https://x.com/whoisamuro'}
-  - {label: LinkedIn, handle: Federico Zanca, icon: linkedin-logo, url: 'https://www.linkedin.com/in/federico-zanca-29a02a373'}
+  - {label: LinkedIn, handle: Federico Zanca, icon: linkedin-logo, url: 'https://www.linkedin.com/in/federicozanca/'}
 
 # Uncomment once there is something to list.
 # publications:
