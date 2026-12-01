@@ -1,0 +1,16 @@
+{{- /* Publications and talks. Renders nothing until `publications` / `talks` are uncommented in data/about.yaml. */ -}}
+{{ $d := site.Data.about }}
+{{ if or $d.publications $d.talks }}
+<style>
+  .ab-extra { margin-top: 8px; }
+  .ab-extra h2 { margin: 28px 0 12px; color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .ab-extra h2::before { content: none !important; }
+  .ab-extra ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .ab-extra li { display: flex; justify-content: space-between; gap: 18px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+  .ab-extra .r { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+</style>
+<div class="ab-extra">
+  {{ with $d.publications }}<h2>Publications</h2><ul>{{ range . }}<li><span>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</span><span class="r">{{ .venue }}</span></li>{{ end }}</ul>{{ end }}
+  {{ with $d.talks }}<h2>Talks &amp; workshops</h2><ul>{{ range . }}<li><span>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</span><span class="r">{{ .event }}</span></li>{{ end }}</ul>{{ end }}
+</div>
+{{ end }}

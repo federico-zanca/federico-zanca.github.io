@@ -1,0 +1,30 @@
+name: Federico Zanca
+handle: amuro
+role: CTF player · pwn
+photo: /images/profile.jpg
+
+intro: |
+  I'm Federico, aka **amuro**. I play CTFs as a pwner with [mhackeroni](https://mhackeroni.it/) and [Tower of Hanoi](https://towerofhanoi.it/).
+
+  I enjoy digging into low-level systems, understanding them well enough to break them. These days that mostly means the Linux kernel, which is the main focus of my research.
+
+blurb: Here you'll see some of my findings and writeups of CTF challenges I authored.
+
+highlights:
+  - {title: DEF CON 33 CTF, note: Finals}
+  - {title: DEF CON 34 CTF, note: Finals}
+
+education:
+  - {degree: M.Sc. Computer Science and Engineering, school: Politecnico di Milano, url: 'https://www.polimi.it/'}
+  - {degree: B.Sc. Computing Systems Engineering, school: Politecnico di Milano, url: 'https://www.polimi.it/'}
+
+links:
+  - {label: GitHub, handle: federico-zanca, icon: github-logo, url: 'https://github.com/federico-zanca'}
+  - {label: X, handle: '@whoisamuro', icon: x-logo, url: 'https://x.com/whoisamuro'}
+  - {label: LinkedIn, handle: Federico Zanca, icon: linkedin-logo, url: 'https://www.linkedin.com/in/federico-zanca-29a02a373'}
+
+# Uncomment once there is something to list.
+# publications:
+#   - {title: "Paper title", venue: "Venue 2027", url: 'https://...'}
+# talks:
+#   - {title: "Talk title", event: "Event, City", url: 'https://...'}

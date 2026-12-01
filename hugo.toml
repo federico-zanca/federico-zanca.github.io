@@ -8,7 +8,7 @@ enableRobotsTXT = true
   header_name = 'amuro'
   description = 'WIP'
   # Select the forge theme colors; see README.md for all palettes.
-  forge_palette = 'cinder'
+  forge_palette = 'spider'
   # These options apply to the original research theme only.
   article_style = 'reader'
 #palette = 'ember'

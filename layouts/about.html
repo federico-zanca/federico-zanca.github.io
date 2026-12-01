@@ -1,0 +1,67 @@
+{{ define "main" }}
+{{ $d := site.Data.about }}
+{{ $all := where site.RegularPages "Section" "in" (slice "posts" "writeups") }}{{ $recent := first 3 $all.ByDate.Reverse }}
+<style>
+  .ab1 { max-width: 880px; display: grid; gap: 22px; }
+  .ab1 a { text-decoration: none; }
+  .ab1-hero { display: flex; gap: 26px; align-items: center; padding: 26px 28px; background: var(--panel); border-left: 3px solid var(--accent); }
+  .ab1-photo { width: 108px; height: 108px; flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+  .ab1-name { margin: 0; color: var(--text); font-size: 1.75rem; letter-spacing: -.02em; }
+  .ab1-name::before { content: none !important; }
+  .ab1-sub { margin: 4px 0 14px; color: var(--muted); font-size: .92rem; }
+  .ab1-sub b { color: var(--accent); font-weight: 700; }
+  .ab1-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; font-size: .86rem; }
+  .ab1-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--link); text-decoration: none; }
+  .ab1-links a:hover { color: var(--accent); }
+  .ab1-ico { width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+  .ab1-intro { padding: 4px 4px 0; line-height: 1.75; }
+  .ab1-intro p { margin: 0 0 14px; }
+  .ab1-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .ab1-card { padding: 20px 22px; background: var(--panel); }
+  .ab1-label { margin: 0 0 14px; color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .ab1-label::before { content: none !important; }
+  .ab1-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .ab1-list li { display: grid; grid-template-columns: 14px 1fr; gap: 8px; line-height: 1.45; }
+  .ab1-list li::before { content: '▸'; color: var(--accent); }
+  .ab1-muted { color: var(--muted); font-size: .86rem; }
+  @media (max-width: 720px) { .ab1-hero { flex-direction: column; text-align: center; } .ab1-links { justify-content: center; } .ab1-grid { grid-template-columns: 1fr; } }
+
+  .ab1-more { padding: 0 4px; }
+  .ab1-more p { margin: 0 0 12px; line-height: 1.75; }
+  .ab1 .ab1-go a { color: var(--accent); }
+  .ab1 .ab1-go a:hover { color: var(--text); }
+  .ab1 .ab1-go a::after { content: ' →'; }
+</style>
+<main id="main" class="ab1">
+  <header class="ab1-hero">
+    <img class="ab1-photo" src="{{ $d.photo | relURL }}" alt="Portrait of {{ $d.name }}">
+    <div>
+      <h1 class="ab1-name">{{ $d.name }}</h1>
+      <p class="ab1-sub"><b>{{ $d.handle }}</b> &nbsp;·&nbsp; {{ $d.role }}</p>
+      <ul class="ab1-links">
+        {{ range $d.links }}<li><a href="{{ .url }}"><span class="ab1-ico" style="--i: url('{{ printf "icons/%s.svg" .icon | relURL }}')" aria-hidden="true"></span>{{ .handle }}</a></li>{{ end }}
+      </ul>
+    </div>
+  </header>
+  <section class="ab1-intro prose">{{ $.RenderString (dict "display" "block") $d.intro }}</section>
+  <div class="ab1-grid">
+    <section class="ab1-card">
+      <h2 class="ab1-label">CTF highlights</h2>
+      <ul class="ab1-list">
+        {{ range $d.highlights }}<li><span>{{ .title }}<br><span class="ab1-muted">{{ .note }}</span></span></li>{{ end }}
+      </ul>
+    </section>
+    <section class="ab1-card">
+      <h2 class="ab1-label">Education</h2>
+      <ul class="ab1-list">
+        {{ range $d.education }}<li><span>{{ .degree }}<br><a class="ab1-muted" href="{{ .url }}">{{ .school }}</a></span></li>{{ end }}
+      </ul>
+    </section>
+  </div>
+  <section class="ab1-more">
+    <p>{{ $.RenderString $d.blurb }}</p>
+    <p class="ab1-go"><a href="{{ "archives/" | relURL }}">Read the blog</a></p>
+  </section>
+  {{ partial "about-extra.html" . }}
+</main>
+{{ end }}

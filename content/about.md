@@ -1,18 +1,4 @@
 ---
 title: About
 layout: about
-name: Federico Zanca
-fonts: folio
-palette: 'ice'
-photo:
-    enabled: true
-    src: /images/profile.jpg
-socials:
-  - {label: GitHub, icon: github-logo, url: 'https://github.com/federico-zanca'}
-  - {label: X, icon: x-logo, url: 'https://x.com/whoisamuro'}
-  - {label: LinkedIn, icon: linkedin-logo, url: 'https://www.linkedin.com/in/federico-zanca-29a02a373'}
-  - {label: CV, icon: file, url: /cv.pdf}
-sections: []
 ---
-
-WIP

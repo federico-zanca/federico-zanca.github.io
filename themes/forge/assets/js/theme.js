@@ -201,3 +201,27 @@ if (toc) {
     updateActiveHeading();
   }
 }
+
+const themeMenu = document.querySelector('.theme-menu');
+if (themeMenu) {
+  const toggle = themeMenu.querySelector('.theme-toggle');
+  const list = themeMenu.querySelector('.theme-list');
+  const items = [...list.querySelectorAll('[data-palette]')];
+  const sync = () => items.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.palette === document.documentElement.dataset.forgePalette)));
+  const setOpen = open => {
+    list.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => setOpen(list.hidden));
+  items.forEach(item => item.addEventListener('click', () => {
+    document.documentElement.dataset.forgePalette = item.dataset.palette;
+    try { localStorage.setItem('forge-palette', item.dataset.palette); } catch {}
+    sync();
+    setOpen(false);
+  }));
+  document.addEventListener('click', event => { if (!themeMenu.contains(event.target)) setOpen(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !list.hidden) { setOpen(false); toggle.focus(); }
+  });
+  sync();
+}
