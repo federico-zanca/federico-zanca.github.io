@@ -6,7 +6,8 @@ photo: /images/profile.jpg
 intro: |
   I'm Federico, aka **amuro**. I play CTFs as a pwner with [mhackeroni](https://mhackeroni.it/) and [Tower of Hanoi](https://towerofhanoi.it/).
 
-  I enjoy digging into low-level systems, understanding them well enough to break them. These days that mostly means the Linux kernel, which is the main focus of my research.
+  I enjoy digging into low-level systems, understanding them well enough to break them. These days that mostly means the Linux kernel, which is the main focus of my research. 
+  Also interested in Android and microarch exploitation.
 
 blurb: Here you'll see some of my findings and writeups of CTF challenges I authored.
 
