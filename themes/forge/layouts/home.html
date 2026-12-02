@@ -1,16 +1,27 @@
 {{ define "main" }}
+{{ $latest := first 5 (sort (where site.RegularPages "Section" "in" (slice "posts" "writeups")) "Date" "desc") }}
 <main id="main" class="home-page">
-  <section class="terminal-panel">
-    <h1>{{ site.Params.header_name | default site.Title }}</h1>
-    <div class="prose">{{ .Content }}</div>
+  <section class="recent-feed" aria-labelledby="recent-heading">
+    <header class="recent-feed-heading">
+      <p class="home-kicker">Writing &amp; research</p>
+      <h1 id="recent-heading">Recent posts</h1>
+    </header>
+    {{ with $latest }}
+    <ul class="recent-post-list">
+      {{ range . }}
+      {{ $summary := .Description | default (.Summary | plainify | htmlUnescape | truncate 240) }}
+      <li class="recent-post">
+        <div class="recent-post-meta">
+          <span>{{ if eq .Section "writeups" }}Writeup{{ else }}Post{{ end }}</span>
+          {{ if gt .Date.Year 1900 }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ end }}
+        </div>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ with $summary }}<p class="recent-post-summary">{{ . }}</p>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+    <p class="all-link"><a href="{{ "archives/" | relURL }}">All posts <span aria-hidden="true">→</span></a></p>
+    {{ else }}<p class="muted">No posts published yet.</p>{{ end }}
   </section>
-  {{ $latest := first 3 (sort (where site.RegularPages "Section" "in" (slice "posts" "writeups")) "Date" "desc") }}
-  {{ with $latest }}
-  <section class="terminal-panel latest-panel">
-    <h2>Recent writing</h2>
-    {{ partial "entries.html" (dict "pages" .) }}
-    <p class="all-link"><a href="{{ "archives/" | relURL }}">Browse the blog →</a></p>
-  </section>
-  {{ end }}
 </main>
 {{ end }}
